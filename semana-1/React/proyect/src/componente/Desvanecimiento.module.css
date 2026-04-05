@@ -1,0 +1,43 @@
+/* 1. El Marco: Actúa como una ventana. Todo lo que salga de aquí será invisible */
+.marco {
+  width: 700px;
+  height: 870px;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden; /* ESTA ES LA CLAVE: Oculta las imágenes 2 y 3 inicialmente */
+  background-color: #000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.title {
+  color: white;
+  padding: 10px;
+  margin: 0;
+  background-color: #333;
+}
+
+/* 2. La Pista: Es 3 veces más ancha que el marco porque tiene 3 imágenes (300%) */
+.pista {
+  display: flex;
+  width: 300%; 
+  /* Aplicamos la animación: nombre duración tipo repetición */
+  animation: deslizar 9s infinite ease-in-out;
+}
+
+/* 3. Las imágenes: Cada una ocupa un tercio (33.33%) del ancho de la pista */
+.imagen {
+  flex: 0 0 700px;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 4. Los Keyframes: El motor de la animación */
+@keyframes deslizar {
+  0%   { transform: translateX(0); }         /* Muestra la imagen 1 */
+  25%  { transform: translateX(0); }         /* Pausa en la imagen 1 */
+  33%  { transform: translateX(-33.33%); }   /* Se mueve a la imagen 2 */
+  58%  { transform: translateX(-33.33%); }   /* Pausa en la imagen 2 */
+  66%  { transform: translateX(-66.66%); }   /* Se mueve a la imagen 3 */
+  91%  { transform: translateX(-66.66%); }   /* Pausa en la imagen 3 */
+  100% { transform: translateX(0); }         /* Vuelve rápido a la imagen 1 */
+}

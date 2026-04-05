@@ -1,0 +1,11 @@
+.img {
+    padding: 25px;
+    border-radius: 50%;
+    height: 300px;
+    width: 500px;
+    transition: transform 0.5s ease;
+}
+
+.img:hover{
+    transform: rotate(360deg) ;
+}

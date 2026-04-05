@@ -1,0 +1,18 @@
+.img {
+  width: 700px; 
+  height: 870px;
+  object-fit: cover; 
+  border-radius: 8px;
+  
+  animation: desvanecimiento 0.5s ease-in-out;
+}
+@keyframes desvanecimiento {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.98); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
